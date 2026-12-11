@@ -40,12 +40,12 @@ export class DoctorAppointmentController {
     }
 
     const { id } = req.params;
-    const { reason } = req.body;
+    // const { reason } = req.body;
     
     const cancelDTO = {
       appointmentId: id,
       doctorId: req.user.id,
-      reason: reason,
+      reason:"CANCELLED",
     };
 
     await this.cancelAppointmentUC.execute(cancelDTO);

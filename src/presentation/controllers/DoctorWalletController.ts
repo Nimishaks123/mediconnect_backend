@@ -1,19 +1,12 @@
 import { Response } from "express";
-
 import { AuthenticatedRequest } from "@presentation/middlewares/authMiddleware";
 import { catchAsync } from "@presentation/utils/catchAsync";
-
 import { StatusCode } from "@common/enums";
 import { AppError } from "@common/AppError";
-
 import { WalletResponseMapper } from "@presentation/mappers/wallet/WalletResponseMapper";
-
 import { IGetUserWalletUseCase } from "@application/interfaces/wallet/IGetUserWalletUseCase";
-
-import { GetWalletTransactionsUseCase } from "@application/usecases/wallet/GetWalletTransactionsUseCase";
-
 import { GetWalletTransactionsDTO } from "@application/dtos/wallet/GetWalletTransactionsDTO";
-
+import { IGetWalletTransactionsUseCase } from "@application/interfaces/wallet/IGetWalletTransactionsUseCase";
 export class DoctorWalletController {
 
   constructor(
@@ -22,7 +15,7 @@ export class DoctorWalletController {
       IGetUserWalletUseCase,
 
     private readonly getWalletTransactionsUC:
-      GetWalletTransactionsUseCase
+      IGetWalletTransactionsUseCase
 
   ) {}
 

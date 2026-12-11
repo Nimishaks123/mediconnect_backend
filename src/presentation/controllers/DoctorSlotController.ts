@@ -19,7 +19,7 @@ export class DoctorSlotController {
     private readonly deleteDoctorSlotUseCase: IDeleteDoctorSlotUseCase
   ) {}
 
-  // Doctor → view own slots
+  // Doctor view own slots
   getDoctorSlots = catchAsync(async (
     req: AuthenticatedRequest,
     res: Response

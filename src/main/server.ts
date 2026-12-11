@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -43,7 +44,7 @@ const app = express();
 //  before express.json()
 app.post(
   "/api/webhook/stripe",
-  express.raw({ type: "*/*" }),
+  express.raw({ type: "application/json" }),
   (req, res,next) => appointmentController.stripeWebhook(req, res,next)
 );
 
@@ -124,6 +125,9 @@ socketService.init(httpServer);
 (async () => {
   try {
     await connectMongoDB();
+    console.log("Connected DB:", mongoose.connection.name);
+    console.log("Connected Host:", mongoose.connection.host);
+
     appointmentScheduler.start();
 
 

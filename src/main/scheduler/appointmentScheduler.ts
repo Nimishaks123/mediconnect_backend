@@ -37,7 +37,9 @@ export class AppointmentScheduler {
         );
       }
 
-    });
+    },{
+  noOverlap: true,
+});
 
     logger.info(
       "Appointment scheduler started"

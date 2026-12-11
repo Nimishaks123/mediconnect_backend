@@ -30,6 +30,10 @@ export class CreateAppointmentUseCase implements ICreateAppointmentUseCase {
       throw new AppError("Invalid slot data: doctor mismatch", StatusCode.BAD_REQUEST);
     }
     let doctor = await this.doctorRepo.findById(doctorId);
+    // let specialization=await this.appointmentRepo.findSpecializationCount(patientId);
+    // if(specialization>2){
+    //   throw new AppError("not possible to include more than ")
+    // }
     if (!doctor) {
       doctor = await this.doctorRepo.findByUserId(doctorId);
     }

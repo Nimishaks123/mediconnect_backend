@@ -6,6 +6,8 @@ from "@domain/interfaces/IWalletRepository";
 
 import { IPaymentService }
 from "@application/interfaces/services/IPaymentService";
+import { ICreateWalletTopupSessionUseCase }
+  from "@application/interfaces/wallet/ICreateWalletTopupSessionUseCase"
 
 import { CreateWalletTransactionUseCase }
 from "./CreateWalletTransactionUseCase";
@@ -22,7 +24,7 @@ from "@domain/entities/Wallet";
 import { config }
 from "@common/config";
 
-export class CreateWalletTopupSessionUseCase {
+export class CreateWalletTopupSessionUseCase implements ICreateWalletTopupSessionUseCase {
 
   constructor(
     private readonly walletRepo:
@@ -110,6 +112,12 @@ export class CreateWalletTopupSessionUseCase {
           cancelUrl:
 `${config.frontendUrl}/wallet/cancel`,
         });
+        if (!session.url) {
+  throw new AppError(
+    "Failed to create checkout session",
+    StatusCode.INTERNAL_ERROR
+  );
+}
 
     return {
       checkoutUrl:

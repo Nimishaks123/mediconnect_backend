@@ -9,6 +9,9 @@ from "@domain/enums/TransactionSource";
 
 import { IWalletTransactionRepository }
 from "@domain/interfaces/IWalletTransactionRepository";
+import { ICreateWalletTransactionUseCase }
+  from "@application/interfaces/wallet/ICreateWalletTransactionUseCase";
+
 
 import { ITransactionRefGenerator }
 from "@application/interfaces/services/ITransactionRefGenerator";
@@ -27,7 +30,7 @@ export interface CreateWalletTransactionDTO {
   stripeSessionId?: string;
 }
 
-export class CreateWalletTransactionUseCase {
+export class CreateWalletTransactionUseCase implements ICreateWalletTransactionUseCase{
 
   constructor(
     private readonly transactionRepo:

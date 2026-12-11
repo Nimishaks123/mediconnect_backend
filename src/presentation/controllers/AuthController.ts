@@ -17,7 +17,6 @@ import {
   ILoginWithGoogleUseCase,
 } from "@application/interfaces/auth";
 import { IChangePasswordUseCase } from "@application/interfaces/auth/IChangePasswordUseCase";
-import { success } from "zod";
 
 export class AuthController {
   constructor(

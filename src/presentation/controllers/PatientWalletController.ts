@@ -3,8 +3,6 @@ import { Response } from "express";
 
 import { IGetUserWalletUseCase } from "@application/interfaces/wallet/IGetUserWalletUseCase";
 
-import { CreateWalletTopupSessionUseCase } from "@application/usecases/wallet/CreateWalletTopupSessionUseCase";
-
 import { StatusCode } from "@common/enums";
 import { AppError } from "@common/AppError";
 
@@ -12,7 +10,11 @@ import { catchAsync } from "@presentation/utils/catchAsync";
 
 import { WalletResponseMapper } from "../mappers/wallet/WalletResponseMapper";
 import { GetWalletTransactionsDTO } from "@application/dtos/wallet/GetWalletTransactionsDTO";
-import { GetWalletTransactionsUseCase } from "@application/usecases/wallet/GetWalletTransactionsUseCase";
+import { ICreateWalletTopupSessionUseCase }
+  from "@application/interfaces/wallet/ICreateWalletTopupSessionUseCase";
+
+import { IGetWalletTransactionsUseCase }
+  from "@application/interfaces/wallet/IGetWalletTransactionsUseCase";
 
 export class PatientWalletController {
 
@@ -21,10 +23,10 @@ export class PatientWalletController {
     IGetUserWalletUseCase,
 
   private readonly createWalletTopupSessionUC:
-    CreateWalletTopupSessionUseCase,
+    ICreateWalletTopupSessionUseCase,
 
   private readonly getWalletTransactionsUC:
-    GetWalletTransactionsUseCase
+    IGetWalletTransactionsUseCase
 ) {}
 
   getWallet = catchAsync(

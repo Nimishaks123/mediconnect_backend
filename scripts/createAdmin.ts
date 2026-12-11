@@ -10,11 +10,11 @@ dotenv.config(); // load .env
     // 1. Connect to MongoDB
     const mongoUri = process.env.MONGO_URI!;
     if (!mongoUri) {
-      throw new Error("❌ MONGO_URI is not defined in .env");
+      throw new Error(" MONGO_URI is not defined in .env");
     }
 
     await mongoose.connect(mongoUri);
-    console.log("✅ Connected to MongoDB");
+    console.log("Connected to MongoDB");
 
     // 2. Hash password
     const passwordHash = await bcrypt.hash("Admin@123", 10);
@@ -23,7 +23,7 @@ dotenv.config(); // load .env
     const exists = await AdminModel.findOne({ email: "admin@mediconnect.com" });
 
     if (exists) {
-      console.log("⚠️ Admin already exists");
+      console.log(" Admin already exists");
       process.exit(0);
     }
 
@@ -38,7 +38,7 @@ dotenv.config(); // load .env
     console.log("🎉 Admin created successfully!");
     process.exit(0);
   } catch (err) {
-    console.error("❌ Error creating admin:", err);
+    console.error("Error creating admin:", err);
     process.exit(1);
   }
 })();

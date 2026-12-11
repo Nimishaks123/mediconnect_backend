@@ -12,8 +12,9 @@ from "@common/enums";
 
 import { GetWalletTransactionsDTO }
 from "@application/dtos/wallet/GetWalletTransactionsDTO";
+import { IGetWalletTransactionsUseCase} from "../../interfaces/wallet/IGetWalletTransactionsUseCase"
 
-export class GetWalletTransactionsUseCase {
+export class GetWalletTransactionsUseCase  implements IGetWalletTransactionsUseCase {
 
   constructor(
     private readonly walletRepo:

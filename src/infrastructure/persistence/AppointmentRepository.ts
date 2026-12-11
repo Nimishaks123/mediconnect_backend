@@ -349,8 +349,6 @@ export class AppointmentRepository implements IAppointmentRepository {
       );
   }
 
-  async findAppointmentCount(userId: string): Promise<number> {
-    const result = await AppointmentModel.countDocuments({ patientId: new Types.ObjectId(userId) });
-    return result;
-  }
+
+ 
 }

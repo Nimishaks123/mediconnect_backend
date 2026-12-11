@@ -24,7 +24,7 @@ export class ConfirmAppointmentUseCase implements IConfirmAppointmentUseCase {
   async execute(dto: ConfirmAppointmentDTO): Promise<void> {
     console.log("Updating appointment:", dto.appointmentId);
     const appointment = await this.appointmentRepo.findById(dto.appointmentId);
-
+     console.log("Appointment found:", appointment);
     if (!appointment) {
       throw new AppError("Appointment not found", StatusCode.NOT_FOUND);
     }

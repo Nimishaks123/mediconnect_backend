@@ -30,10 +30,24 @@ export class CancelAppointmentUseCase {
     if (!appointment) {
       throw new AppError("Appointment not found", StatusCode.NOT_FOUND);
     }
+    console.log("canceldto",dto);
+    console.log("dto.reason");
+    console.log(dto.doctorId);
+    console.log(appointment.getDoctorId());
 
-    if (dto.doctorId && appointment.getDoctorId() !== dto.doctorId) {
-        throw new AppError("Not authorized to cancel this appointment", StatusCode.FORBIDDEN);
-    }
+    // if (dto.doctorId && appointment.getDoctorId() !== dto.doctorId) {
+    //     throw new AppError("Not authorized to cancel this appointment", StatusCode.FORBIDDEN);
+    // }
+    if (dto.doctorId) {
+  const doctor = await this.doctorRepo.findByUserId(dto.doctorId);
+
+  if (!doctor || doctor.getId() !== appointment.getDoctorId()) {
+    throw new AppError(
+      "Not authorized to cancel this appointment",
+      StatusCode.FORBIDDEN
+    );
+  }
+}
 
     // Doctor can only cancel confirmed appointments
     if (dto.doctorId && appointment.getStatus() !== AppointmentStatus.CONFIRMED && appointment.getStatus() !== AppointmentStatus.RESCHEDULED) {
